@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #f0f2f8; }
+
+        .page-header {
+            background: linear-gradient(135deg, #b71c1c, #e53935);
+            color: white;
+            padding: 30px 0 50px;
+            margin-bottom: -30px;
+        }
+
+        .card-main {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .pasien-info {
+            background: #f8f7ff;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            border-left: 4px solid #b71c1c;
+        }
+
+        .pasien-info .nama {
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .pasien-info .detail {
+            font-size: 13px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1.5px solid #e8e8f0;
+            padding: 11px 16px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #b71c1c;
+            box-shadow: 0 0 0 3px rgba(183,28,28,0.1);
+            background: white;
+        }
+
+        .unit-badge {
+            background: #f0f0f8;
+            border: 1.5px solid #e8e8f0;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+            padding: 11px 14px;
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .input-group .form-control {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .normal-range {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        .section-divider {
+            font-size: 13px;
+            font-weight: 700;
+            color: #b71c1c;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 24px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #f0e8e8;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #b71c1c, #e53935);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(183,28,28,0.35);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(183,28,28,0.4);
+            color: white;
+        }
+
+        .btn-back-soft {
+            background: #f0f2f8;
+            color: #555;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-back-soft:hover {
+            background: #e0e4f0;
+            color: #333;
+        }
+
+        /* Warning box preview */
+        .warning-box {
+            background: #fff8e1;
+            border: 1.5px solid #ffc107;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 13px;
+            color: #856404;
+            display: none;
+            margin-top: 16px;
+        }
+
+        .warning-box.show { display: block; }
+        .warning-box i { margin-right: 6px; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+    <div class="container">
+        <h4 class="fw-bold mb-1">
+            <i class="bi bi-clipboard2-heart me-2"></i>Input Data Laboratorium
+        </h4>
+        <p class="mb-0" style="opacity:0.8; font-size:13px;">
+            Tambahkan hasil pemeriksaan lab untuk melengkapi diagnosa
+        </p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="card-main">
+
+        <!-- INFO PASIEN -->
+        <div class="pasien-info">
+            <div class="nama">
+                <i class="bi bi-person-fill me-2" style="color:#b71c1c;"></i>
+                {{ pasien[1] }}
+            </div>
+            <div class="detail">
+                {{ pasien[12] }} Tahun &nbsp;·&nbsp;
+                {% if pasien[13] == 1 %}Laki-laki{% else %}Perempuan{% endif %}
+                &nbsp;·&nbsp;
+                Suhu: {{ pasien[18] }}°C
+                &nbsp;·&nbsp;
+                Hasil AI:
+                {% if pasien[10] == 'DBD' %}
+                <span style="color:#b71c1c; font-weight:600;">⚠ DBD</span>
+                {% else %}
+                <span style="color:#2e7d32; font-weight:600;">✓ Tidak DBD</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <form method="POST" id="formLab">
+
+            <!-- DATA LAB -->
+            <div class="section-divider">
+                <i class="bi bi-droplet-fill"></i> Data Laboratorium
+            </div>
+
+            <div class="row g-3">
+
+                <!-- Trombosit -->
+                <div class="col-md-6">
+                    <label class="section-label">Trombosit</label>
+                    <div class="input-group">
+                        <input type="number" name="trombosit" id="trombosit"
+                            class="form-control" placeholder="contoh: 120000"
+                            oninput="cekWarning()">
+                        <span class="unit-badge">/µL</span>
+                    </div>
+                    <div class="normal-range">Normal: 150.000 – 400.000 /µL</div>
+                </div>
+
+                <!-- Hematokrit -->
+                <div class="col-md-6">
+                    <label class="section-label">Hematokrit</label>
+                    <div class="input-group">
+                        <input type="number" step="0.1" name="hematokrit" id="hematokrit"
+                            class="form-control" placeholder="contoh: 45"
+                            oninput="cekWarning()">
+                        <span class="unit-badge">%</span>
+                    </div>
+                    <div class="normal-range">Normal: 37 – 47 %</div>
+                </div>
+
+                <!-- Leukosit -->
+                <div class="col-md-6">
+                    <label class="section-label">Leukosit</label>
+                    <div class="input-group">
+                        <input type="number" name="leukosit" id="leukosit"
+                            class="form-control" placeholder="contoh: 4500"
+                            oninput="cekWarning()">
+                        <span class="unit-badge">/µL</span>
+                    </div>
+                    <div class="normal-range">Normal: 4.000 – 11.000 /µL</div>
+                </div>
+
+                <!-- NS1 -->
+                <div class="col-md-6">
+                    <label class="section-label">NS1 Antigen</label>
+                    <select name="ns1" id="ns1" class="form-select" onchange="cekWarning()">
+                        <option value="">-- Pilih Hasil --</option>
+                        <option value="Positif">Positif</option>
+                        <option value="Negatif">Negatif</option>
+                        <option value="Belum Diperiksa">Belum Diperiksa</option>
+                    </select>
+                    <div class="normal-range">Tes cepat deteksi antigen virus dengue</div>
+                </div>
+
+            </div>
+
+            <!-- DATA KLINIS -->
+            <div class="section-divider mt-4">
+                <i class="bi bi-heart-pulse-fill"></i> Data Klinis
+            </div>
+
+            <div class="row g-3">
+
+                <!-- Tekanan Darah -->
+                <div class="col-md-6">
+                    <label class="section-label">Tekanan Darah</label>
+                    <div class="input-group">
+                        <input type="text" name="tekanan_darah"
+                            class="form-control" placeholder="contoh: 120/80">
+                        <span class="unit-badge">mmHg</span>
+                    </div>
+                    <div class="normal-range">Normal: 90/60 – 120/80 mmHg</div>
+                </div>
+
+                <!-- Nadi -->
+                <div class="col-md-6">
+                    <label class="section-label">Nadi</label>
+                    <div class="input-group">
+                        <input type="number" name="nadi"
+                            class="form-control" placeholder="contoh: 80">
+                        <span class="unit-badge">bpm</span>
+                    </div>
+                    <div class="normal-range">Normal: 60 – 100 bpm</div>
+                </div>
+
+            </div>
+
+            <!-- WARNING PREVIEW -->
+            <div class="warning-box" id="warningBox"></div>
+
+            <!-- TOMBOL -->
+            <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-save me-2"></i>Simpan Data Lab
+                </button>
+                <a href="/dashboard_dokter" class="btn-back-soft">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function cekWarning() {
+    const trombosit  = parseInt(document.getElementById('trombosit').value);
+    const hematokrit = parseFloat(document.getElementById('hematokrit').value);
+    const leukosit   = parseInt(document.getElementById('leukosit').value);
+    const ns1        = document.getElementById('ns1').value;
+
+    let warnings = [];
+
+    if (trombosit && trombosit < 100000)
+        warnings.push('⚠ Trombosit sangat rendah (&lt;100.000) — waspadai DBD berat');
+    else if (trombosit && trombosit < 150000)
+        warnings.push('⚠ Trombosit rendah (&lt;150.000) — perlu pemantauan ketat');
+
+    if (hematokrit && hematokrit > 47)
+        warnings.push('⚠ Hematokrit tinggi — indikasi kebocoran plasma');
+
+    if (leukosit && leukosit < 4000)
+        warnings.push('⚠ Leukosit rendah — indikasi infeksi virus');
+
+    if (ns1 === 'Positif')
+        warnings.push('🔴 NS1 Antigen Positif — konfirmasi DBD');
+
+    const box = document.getElementById('warningBox');
+    if (warnings.length > 0) {
+        box.innerHTML = '<strong><i class="bi bi-exclamation-triangle-fill"></i> Perhatian:</strong><ul class="mb-0 mt-2">'
+            + warnings.map(w => `<li>${w}</li>`).join('')
+            + '</ul>';
+        box.classList.add('show');
+    } else {
+        box.classList.remove('show');
+    }
+}
+</script>
+
+</body>
+</html>

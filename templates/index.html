@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DengueAI - Deteksi DBD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #f7f8fc; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .logo-box {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 20px;
+            box-shadow: 0 4px 12px rgba(108,99,255,0.3);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 14px;
+            color: #444 !important;
+            padding: 8px 14px !important;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f0eeff;
+            color: #6c63ff !important;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6c63ff 0%, #8b5cf6 60%, #a78bfa 100%);
+            color: white;
+            padding-top: 130px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 500px; height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -150px; left: -100px;
+            width: 400px; height: 400px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 62px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            opacity: 0.88;
+            line-height: 1.7;
+        }
+
+        .hero-btn {
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover { transform: translateY(-2px); }
+
+        .hero-card {
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 32px;
+            display: flex; justify-content: center; align-items: center;
+            margin: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .hero-card i { font-size: 100px; opacity: 0.9; }
+
+        /* STATS */
+        .stats-box { margin-top: 48px; }
+
+        .stats-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stats-card:hover { transform: translateY(-4px); }
+        .stats-card h2 { font-weight: 800; font-size: 28px; margin-bottom: 4px; }
+        .stats-card small { opacity: 0.8; font-size: 13px; }
+
+        /* SECTION */
+        .section { padding: 90px 0; }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            color: #5b50d6;
+            letter-spacing: -0.5px;
+        }
+
+        /* FEATURE CARDS */
+        .card-modern {
+            border: none;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            background: white;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card-modern:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(108,99,255,0.12); }
+        .card-modern:hover::before { opacity: 1; }
+
+        .icon-box {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+            border-radius: 16px;
+            color: white;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(108,99,255,0.35);
+        }
+
+        /* METRICS */
+        .metric-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border-top: 3px solid #6c63ff;
+        }
+
+        .metric-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(108,99,255,0.12); }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            background: linear-gradient(135deg, #6c63ff 0%, #8b5cf6 100%);
+            color: white;
+            border-radius: 32px;
+            padding: 56px;
+            box-shadow: 0 20px 60px rgba(108,99,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .form-control, .form-select {
+            border-radius: 14px;
+            padding: 13px 16px;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(108,99,255,0.25);
+        }
+
+        /* DATA LAB SECTION */
+        .lab-divider {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 24px 0 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lab-divider:hover { background: rgba(255,255,255,0.2); }
+
+        .lab-divider-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0;
+        }
+
+        .lab-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .lab-fields { display: none; }
+        .lab-fields.show { display: flex; }
+
+        .normal-hint {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        /* BUTTON */
+        .btn-custom {
+            background: white;
+            color: #6c63ff;
+            border: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        .btn-custom:hover {
+            background: #f0eeff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* RESULT BOX */
+        .result-box {
+            border-radius: 24px;
+            padding: 40px;
+            background: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            margin-top: 40px;
+            border-top: 4px solid #6c63ff;
+        }
+
+        .result-badge-dbd {
+            display: inline-block;
+            background: #fff0f0;
+            color: #e53935;
+            font-size: 36px;
+            font-weight: 800;
+            padding: 10px 32px;
+            border-radius: 16px;
+        }
+
+        .result-badge-normal {
+            display: inline-block;
+            background: #f0fff4;
+            color: #22c55e;
+            font-size: 36px;
+            font-weight: 800;
+            padding: 10px 32px;
+            border-radius: 16px;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #f0f0f8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .alert-penjelasan {
+            background: #fffbeb;
+            border: none;
+            border-left: 4px solid #f59e0b;
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        .alert-saran {
+            background: #f0f9ff;
+            border: none;
+            border-left: 4px solid #6c63ff;
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        .alert-info-box {
+            background: #eff6ff;
+            border: none;
+            border-left: 4px solid #3b82f6;
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        .alert-danger-box {
+            background: #fef2f2;
+            border: none;
+            border-left: 4px solid #ef4444;
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        /* CHATBOT */
+        .chatbot-card {
+            background: white;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-top: 40px;
+        }
+
+        .chatbot-input {
+            border: 1.5px solid #e8e8f0;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-size: 14px;
+            transition: border 0.2s;
+            width: 100%;
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: #6c63ff;
+            box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+        }
+
+        .btn-chatbot {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(34,197,94,0.3);
+        }
+
+        .btn-chatbot:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34,197,94,0.35);
+        }
+
+        .chat-result {
+            background: #f8f9ff;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            .hero-title { font-size: 40px; }
+            .hero-card { width: 240px; height: 240px; margin-top: 50px; }
+            .form-section { padding: 28px; }
+            .section-title { font-size: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-3 fw-bold fs-5" href="#">
+            <div class="logo-box">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            DengueAI
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" href="#fitur">Fitur</a></li>
+                <li class="nav-item"><a class="nav-link" href="#metrics">Performa</a></li>
+                <li class="nav-item"><a class="nav-link" href="#deteksi">Deteksi</a></li>
+                <li class="nav-item"><a class="nav-link" href="/login">Admin</a></li>
+                <li class="nav-item"><a class="nav-link" href="/login_dokter">Dokter</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-badge">
+                    <i class="bi bi-stars me-1"></i>
+                    Sistem Konsultasi Berbasis Machine Learning
+                </div>
+                <h1 class="hero-title">
+                    Deteksi Dini<br>
+                    <span style="opacity:0.85;">Demam Berdarah</span>
+                </h1>
+                <p class="hero-subtitle mt-4">
+                    Sistem berbasis Machine Learning menggunakan algoritma
+                    Random Forest untuk membantu mendeteksi penyakit
+                    Demam Berdarah Dengue berdasarkan gejala pasien.
+                </p>
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+                    <a href="#deteksi" class="btn btn-light hero-btn">
+                        <i class="bi bi-search-heart me-2"></i>Mulai Deteksi
+                    </a>
+                    <a href="#metrics" class="btn btn-outline-light hero-btn">
+                        <i class="bi bi-bar-chart-fill me-2"></i>Performa Model
+                    </a>
+                </div>
+                <div class="row stats-box g-3">
+                    <div class="col-4">
+                        <div class="stats-card">
+                            <h2>94%</h2>
+                            <small>Akurasi</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stats-card">
+                            <h2>1s</h2>
+                            <small>Respon Cepat</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stats-card">
+                            <h2>19</h2>
+                            <small>Parameter</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                <div class="hero-card">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FITUR -->
+<section class="section" id="fitur">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Fitur Sistem</h2>
+            <p class="text-muted mt-2">Teknologi modern untuk membantu deteksi penyakit DBD</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-modern">
+                    <div class="icon-box"><i class="bi bi-cpu"></i></div>
+                    <h5 class="fw-700">Random Forest</h5>
+                    <p class="text-muted mt-2">Menggunakan algoritma Random Forest untuk melakukan klasifikasi penyakit DBD secara otomatis dengan 19 parameter.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern">
+                    <div class="icon-box"><i class="bi bi-droplet-fill"></i></div>
+                    <h5 class="fw-700">Data Lab Opsional</h5>
+                    <p class="text-muted mt-2">Hasil lebih akurat dengan menambahkan data laboratorium seperti trombosit, hematokrit, leukosit, dan NS1.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern">
+                    <div class="icon-box"><i class="bi bi-robot"></i></div>
+                    <h5 class="fw-700">Chatbot Konsultasi</h5>
+                    <p class="text-muted mt-2">Tersedia chatbot konsultasi untuk membantu pengguna memperoleh informasi mengenai DBD.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- METRICS -->
+<section class="section bg-light" id="metrics">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Performa Model</h2>
+            <p class="text-muted mt-2">Hasil evaluasi model Random Forest pada dataset DBD</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-2">
+                <div class="metric-card">
+                    <div class="metric-value">94%</div>
+                    <h6 class="mt-3 text-muted">Accuracy</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="metric-card">
+                    <div class="metric-value">100%</div>
+                    <h6 class="mt-3 text-muted">Precision</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="metric-card">
+                    <div class="metric-value">85.71%</div>
+                    <h6 class="mt-3 text-muted">Recall</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="metric-card">
+                    <div class="metric-value">92.31%</div>
+                    <h6 class="mt-3 text-muted">F1-Score</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="metric-card">
+                    <div class="metric-value">0.99</div>
+                    <h6 class="mt-3 text-muted">ROC-AUC</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DETEKSI -->
+<section class="section" id="deteksi">
+    <div class="container">
+        <div class="form-section">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold fs-2">Deteksi Sekarang</h2>
+                <p style="opacity:0.85;">Masukkan data pasien untuk melakukan analisis AI</p>
+            </div>
+
+            <form action="/predict" method="POST">
+                <div class="row g-3">
+
+                    <!-- DATA UMUM -->
+                    <div class="col-md-6">
+                        <input type="text" name="nama_pasien" class="form-control" placeholder="Nama Pasien" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" name="umur" class="form-control" placeholder="Umur" required>
+                    </div>
+                    <div class="col-md-6">
+                        <select name="jenis_kelamin" class="form-select">
+                            <option value="1">Laki-laki</option>
+                            <option value="0">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" name="lama_demam" class="form-control" placeholder="Lama Demam (Hari)" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" step="0.1" name="suhu_tubuh" class="form-control" placeholder="Suhu Tubuh (°C)" required>
+                    </div>
+                    <div class="col-md-6">
+                        <select name="demam" class="form-select">
+                            <option value="1">Demam : Ya</option>
+                            <option value="0">Demam : Tidak</option>
+                        </select>
+                    </div>
+
+                    <!-- GEJALA -->
+                    <div class="col-md-4">
+                        <select name="mual" class="form-select">
+                            <option value="1">Mual : Ya</option>
+                            <option value="0">Mual : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="muntah" class="form-select">
+                            <option value="1">Muntah : Ya</option>
+                            <option value="0">Muntah : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="ruam" class="form-select">
+                            <option value="1">Ruam Kulit : Ya</option>
+                            <option value="0">Ruam Kulit : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="nyeri_otot" class="form-select">
+                            <option value="1">Nyeri Otot : Ya</option>
+                            <option value="0">Nyeri Otot : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="sakit_kepala" class="form-select">
+                            <option value="1">Sakit Kepala : Ya</option>
+                            <option value="0">Sakit Kepala : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="nyeri_belakang_mata" class="form-select">
+                            <option value="1">Nyeri Belakang Mata : Ya</option>
+                            <option value="0">Nyeri Belakang Mata : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="nafsu_makan_menurun" class="form-select">
+                            <option value="1">Nafsu Makan Menurun : Ya</option>
+                            <option value="0">Nafsu Makan Menurun : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="lemas" class="form-select">
+                            <option value="1">Lemas : Ya</option>
+                            <option value="0">Lemas : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="mimisan" class="form-select">
+                            <option value="1">Mimisan : Ya</option>
+                            <option value="0">Mimisan : Tidak</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select name="pendarahan_gusi" class="form-select">
+                            <option value="1">Pendarahan Gusi : Ya</option>
+                            <option value="0">Pendarahan Gusi : Tidak</option>
+                        </select>
+                    </div>
+
+                    <!-- DATA LAB OPSIONAL -->
+                    <div class="col-12">
+                        <div class="lab-divider" onclick="toggleLab()">
+                            <p class="lab-divider-title">
+                                <span>
+                                    <i class="bi bi-droplet-fill me-2"></i>
+                                    Data Laboratorium
+                                    <span class="lab-badge ms-2">Opsional</span>
+                                </span>
+                                <span id="lab-arrow"><i class="bi bi-chevron-down"></i></span>
+                            </p>
+                            <p style="font-size:12px; opacity:0.75; margin:8px 0 0;" id="lab-hint">
+                                Isi jika sudah melakukan pemeriksaan laboratorium — hasil prediksi akan lebih akurat
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="row g-3 lab-fields" id="labFields">
+                            <div class="col-md-3">
+                                <input type="number" name="trombosit" class="form-control"
+                                    placeholder="Trombosit (/µL)">
+                                <div class="normal-hint text-white">Normal: 150.000 – 400.000 /µL</div>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="number" step="0.1" name="hematokrit" class="form-control"
+                                    placeholder="Hematokrit (%)">
+                                <div class="normal-hint text-white">Normal: 37 – 47 %</div>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="number" name="leukosit" class="form-control"
+                                    placeholder="Leukosit (/µL)">
+                                <div class="normal-hint text-white">Normal: 4.000 – 11.000 /µL</div>
+                            </div>
+                            <div class="col-md-3">
+                                <select name="ns1" class="form-select">
+                                    <option value="">NS1 Antigen</option>
+                                    <option value="Positif">NS1 : Positif</option>
+                                    <option value="Negatif">NS1 : Negatif</option>
+                                </select>
+                                <div class="normal-hint text-white">Tes cepat virus dengue</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOMBOL -->
+                    <div class="col-12 mt-2">
+                        <button type="submit" class="btn-custom w-100">
+                            <i class="bi bi-search-heart me-2"></i>Analisis Data
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- HASIL -->
+        {% if prediksi %}
+        <div class="result-box">
+            <h4 class="text-center fw-bold mb-4" style="color:#333;">
+                <i class="bi bi-clipboard2-pulse me-2" style="color:#6c63ff;"></i>
+                Hasil Analisis AI
+            </h4>
+            <div class="text-center mb-4">
+                {% if prediksi == 'DBD' %}
+                <div class="result-badge-dbd">⚠ {{ prediksi }}</div>
+                {% else %}
+                <div class="result-badge-normal">✓ {{ prediksi }}</div>
+                {% endif %}
+                <div class="mt-3">
+                    <span style="font-size:14px; color:#888;">Tingkat Keyakinan:</span>
+                    <span class="fw-bold ms-1" style="color:#6c63ff; font-size:20px;">{{ confidence }}%</span>
+                </div>
+                <div class="confidence-bar mx-auto mt-2" style="max-width:300px;">
+                    <div class="confidence-fill" style="width:{{ confidence }}%;"></div>
+                </div>
+            </div>
+
+            <!-- DESKRIPSI DBD -->
+            <div class="alert-info-box mb-3">
+                <h6 class="fw-bold mb-2"><i class="bi bi-info-circle-fill me-2" style="color:#3b82f6;"></i>Apa itu DBD?</h6>
+                <p class="mb-0" style="font-size:13.5px; line-height:1.7;">{{ deskripsi_dbd }}</p>
+            </div>
+
+            <!-- PENJELASAN AI -->
+            <div class="alert-penjelasan mb-3">
+                <h6 class="fw-bold mb-2"><i class="bi bi-lightbulb-fill me-2" style="color:#f59e0b;"></i>Penjelasan AI</h6>
+                <p class="mb-0" style="font-size:14px; white-space:pre-wrap; line-height:1.7;">{{ penjelasan }}</p>
+            </div>
+
+            <!-- SARAN PENANGANAN -->
+            <div class="alert-saran mb-3">
+                <h6 class="fw-bold mb-2"><i class="bi bi-heart-fill me-2" style="color:#6c63ff;"></i>Saran Penanganan</h6>
+                <pre style="white-space:pre-wrap; font-size:14px; margin:0; font-family:'Poppins',sans-serif; line-height:1.8;">{{ pengobatan }}</pre>
+            </div>
+
+            <!-- KAPAN KE DOKTER -->
+            <div class="alert-danger-box">
+                <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle-fill me-2" style="color:#ef4444;"></i>Kapan Harus ke Dokter?</h6>
+                <pre style="white-space:pre-wrap; font-size:14px; margin:0; font-family:'Poppins',sans-serif; line-height:1.8;">{{ kapan_ke_dokter }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- CHATBOT -->
+        <div class="chatbot-card">
+            <div class="text-center mb-4">
+                <div style="width:52px;height:52px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:24px;margin-bottom:12px;box-shadow:0 4px 14px rgba(34,197,94,0.3);">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <h5 class="fw-bold mb-1">Chatbot Konsultasi DBD</h5>
+                <p class="text-muted" style="font-size:13px;">Tanyakan seputar gejala, pencegahan, atau pengobatan DBD</p>
+            </div>
+            <form id="formChat">
+                <input type="text" id="pesan" class="chatbot-input mb-3"
+                    placeholder="Contoh: apa gejala DBD?" required>
+                <button type="submit" class="btn-chatbot">
+                    <i class="bi bi-send-fill me-2"></i>Kirim Pertanyaan
+                </button>
+            </form>
+            <div id="hasilChat" class="chat-result"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container text-center">
+        <div class="footer-brand mb-2">DengueAI</div>
+        <p style="color:#94a3b8; font-size:14px;">
+            Sistem Deteksi Demam Berdarah Berbasis Machine Learning
+        </p>
+        <div style="color:#64748b; font-size:12px; margin-top:12px;">
+            Flask &nbsp;•&nbsp; Random Forest &nbsp;•&nbsp; Bootstrap &nbsp;•&nbsp; MySQL
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+// Toggle Data Lab
+function toggleLab() {
+    const fields = document.getElementById('labFields');
+    const arrow  = document.getElementById('lab-arrow');
+    const hint   = document.getElementById('lab-hint');
+    fields.classList.toggle('show');
+    if (fields.classList.contains('show')) {
+        arrow.innerHTML  = '<i class="bi bi-chevron-up"></i>';
+        hint.textContent = 'Data lab aktif — hasil prediksi akan lebih akurat';
+    } else {
+        arrow.innerHTML  = '<i class="bi bi-chevron-down"></i>';
+        hint.textContent = 'Isi jika sudah melakukan pemeriksaan laboratorium — hasil prediksi akan lebih akurat';
+    }
+}
+
+// Chatbot
+document.getElementById("formChat").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const pesan     = document.getElementById("pesan").value;
+    const hasilChat = document.getElementById("hasilChat");
+
+    hasilChat.style.display = 'block';
+    hasilChat.innerHTML = '<div class="text-center text-muted" style="font-size:13px;"><i class="bi bi-three-dots"></i> Mengetik...</div>';
+
+    fetch("/chatbot", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "pesan=" + encodeURIComponent(pesan)
+    })
+    .then(r => r.json())
+    .then(data => {
+        hasilChat.innerHTML = `
+            <div style="font-size:13px;">
+                <div class="d-flex align-items-start gap-2 mb-3">
+                    <div style="width:28px;height:28px;background:#f0eeff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-person-fill" style="color:#6c63ff;font-size:14px;"></i>
+                    </div>
+                    <div style="background:#f8f7ff;border-radius:12px 12px 12px 0;padding:10px 14px;color:#444;">
+                        ${pesan}
+                    </div>
+                </div>
+                <div class="d-flex align-items-start gap-2">
+                    <div style="width:28px;height:28px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="bi bi-robot" style="color:white;font-size:13px;"></i>
+                    </div>
+                    <div style="background:#f0fdf4;border-radius:12px 12px 12px 0;padding:10px 14px;color:#444;white-space:pre-wrap;">
+                        ${data.jawaban}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+});
+
+</script>
+</body>
+</html>
